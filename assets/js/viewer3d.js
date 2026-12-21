@@ -1,12 +1,12 @@
-// Interactive 3D viewer for the exhibition pavilion, with an exploded view.
+// Interactive 3D viewers (ferry, pavilion) with an exploded view.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
-const root = document.querySelector('.viewer3d');
-if (root) init(root);
+window.__viewers = {};
+document.querySelectorAll('.viewer3d').forEach(init);
 
 function init(root) {
   const stage = root.querySelector('.v-stage');
@@ -149,5 +149,5 @@ function init(root) {
     if (e.isIntersecting) { obs.disconnect(); show(first); }
   }, { rootMargin: '400px' }).observe(root);
 
-  window.__pavilion = { show, setExplode: v => { target = explode = v; slider.value = v * 100; applyExplode(v); }, camera, controls, renderer };
+  window.__viewers[root.id || 'v'] = { show, setExplode: v => { target = explode = v; slider.value = v * 100; applyExplode(v); }, camera, controls, renderer };
 }

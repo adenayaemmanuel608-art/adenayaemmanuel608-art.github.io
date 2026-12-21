@@ -33,7 +33,7 @@
 <section class="index" id="work">
   <h2 class="section-title">Selected work<i></i></h2>
   <ol class="toc">
-    <li><a href="#ferry"><b>01</b><span>Hybrid Ferry</span><em>Electric passenger ferry for Lagos waterways</em></a></li>
+    <li><a href="#ferry"><b>01</b><span>Hybrid Ferry</span><em>Electric passenger ferry for Lagos waterways · 3D model</em></a></li>
     <li><a href="#auditorium"><b>02</b><span>Auditorium</span><em>Performing-arts auditorium</em></a></li>
     <li><a href="#pavilion"><b>03</b><span>Exhibition Pavilion</span><em>DLDR 2026 · interactive 3D model</em></a></li>
     <li><a href="#sketches"><b>04</b><span>Other expertise</span><em>Sketches &amp; ideation</em></a></li>
@@ -52,6 +52,18 @@
   <div class="p-cols">
     <p>Lagos, a city built on water, still moves mainly on land. Its waterways are under-used, which leads to inefficiency, pollution and poor urban connectivity. This electric passenger ferry rethinks marine mobility through sustainability, innovation and African identity, bridging tradition and technology in one vessel.</p>
     <p>A V-type monohull gives stability and efficiency at the low speeds needed in bad weather. The flying fish and the quadrofoil, both able to glide steadily above water, shaped the external fins, and the way a suspension bridge carries force informed the arched superstructure.</p>
+  </div>
+  <div class="viewer3d" id="ferry-3d" style="margin-bottom:14px">
+    <div class="v-bar">
+      <div class="v-tabs"><button data-model="assets/models/ferry.glb" class="on">Ferry · 3D model</button></div>
+      <div class="v-tools">
+        <label>Explode <input class="v-explode" type="range" min="0" max="100" value="0"></label>
+        <button class="v-toggle">Exploded view</button>
+        <button class="v-reset">Reset</button>
+      </div>
+    </div>
+    <div class="v-stage"><p class="v-status">3D model loads here</p></div>
+    <p class="v-hint">Drag to rotate · Scroll or pinch to zoom · Right-drag to pan · Explode to see the hull, cabin and systems</p>
   </div>
   <div class="gallery g-feature">
     <figure class="wide"><img loading="lazy" src="assets/img/ferry-side.jpg" alt="Ferry axonometric, side view"><figcaption>Docking, embarkation and disembarkation</figcaption></figure>
@@ -114,7 +126,7 @@
     <p>Two proposals for a light exhibition pavilion. Design 1 is a sculptural canopy: a single curved spine rises from a concrete pier and carries a run of bent timber ribs that open out on both sides like a wing.</p>
     <p>Design 2 is a walk-through pavilion. A row of curved steel frames supports a blue canopy roof that folds down at the ends, over a timber deck. Drag the model to turn it, scroll to zoom, and use the slider to pull it apart into its parts.</p>
   </div>
-  <div class="viewer3d">
+  <div class="viewer3d" id="pavilion-3d">
     <div class="v-bar">
       <div class="v-tabs"><button data-model="assets/models/pavilion-1.glb" class="on">Design 1 · Wing canopy</button><button data-model="assets/models/pavilion-2.glb">Design 2 · Frame pavilion</button></div>
       <div class="v-tools">
@@ -179,6 +191,6 @@
 
 <div class="lightbox" hidden><button aria-label="Close">×</button><img alt=""><p></p></div>
 <script src="assets/js/main.js"></script>
-<script type="module" src="assets/js/pavilion.js"></script>
+<script type="module" src="assets/js/viewer3d.js"></script>
 </body>
 </html>
