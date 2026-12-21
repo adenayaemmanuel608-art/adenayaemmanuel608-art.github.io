@@ -36,6 +36,8 @@ function init(root) {
   const sun = new THREE.DirectionalLight(0xffffff, 2.2);
   sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048);
+  sun.shadow.bias = -0.0004;
+  sun.shadow.normalBias = 0.03;
   scene.add(sun, sun.target, new THREE.HemisphereLight(0xdfe6ff, 0x30281f, 0.6));
 
   const ground = new THREE.Mesh(new THREE.CircleGeometry(1, 64), new THREE.ShadowMaterial({ opacity: 0.35 }));
@@ -46,7 +48,23 @@ function init(root) {
   const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
   const cache = {};
   let current = null; // { group, parts: [{obj, base, dir}], size }
-  let explode = 0, target = 0;
+  let explode = 0, target = 0, radius = 10;
+  const tmpBox = new THREE.Box3(), tmpV = new THREE.Vector3(), tmpS = new THREE.Sphere();
+  // Key light follows the camera (from its upper left), so the side you look at
+  // is always lit and the shadows are recalculated as the model turns or explodes.
+  function updateLight() {
+    if (!current) return;
+    tmpBox.setFromObject(current.group).getBoundingSphere(tmpS);
+    const R = tmpS.radius * 1.15;
+    const off = tmpV.copy(camera.position).sub(controls.target).setY(0).normalize();
+    const side = new THREE.Vector3(-off.z, 0, off.x); // to the camera's left
+    sun.target.position.copy(tmpS.center);
+    sun.position.copy(tmpS.center).addScaledVector(off, R * 0.9).addScaledVector(side, R * 0.7).add(new THREE.Vector3(0, R * 1.8, 0));
+    const c = sun.shadow.camera;
+    c.left = c.bottom = -R; c.right = c.top = R; c.near = 0.1; c.far = R * 5;
+    c.updateProjectionMatrix();
+    ground.scale.setScalar(Math.max(radius * 2, R * 2.2));
+  }
 
   function load(url) {
     if (cache[url]) return Promise.resolve(cache[url]);
@@ -97,9 +115,7 @@ function init(root) {
       scene.add(m.group);
       const r = Math.max(m.size.x, m.size.y, m.size.z);
       ground.scale.setScalar(r * 2);
-      sun.position.set(r, r * 1.6, r * 0.8);
-      Object.assign(sun.shadow.camera, { left: -r * 1.5, right: r * 1.5, top: r * 1.5, bottom: -r * 1.5, far: r * 6 });
-      sun.shadow.camera.updateProjectionMatrix();
+      radius = r;
       controls.target.set(0, m.size.y * 0.45, 0);
       camera.position.set(r * 1.45, r * 0.85, r * 1.7);
       controls.update();
@@ -140,6 +156,7 @@ function init(root) {
     if (!visible) return;
     if (Math.abs(target - explode) > 0.001) { explode += (target - explode) * 0.12; applyExplode(explode); }
     controls.update();
+    updateLight();
     renderer.render(scene, camera);
   });
 
