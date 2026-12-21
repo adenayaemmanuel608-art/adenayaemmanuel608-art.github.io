@@ -72,3 +72,17 @@ footer h2{font-size:clamp(2rem,5vw,4rem);font-weight:800;margin-bottom:1.5rem}
   .toc a{grid-template-columns:56px 1fr}.toc em{grid-column:2}
   .about-grid{gap:2rem}.portrait{max-width:280px}
 }
+/* 3D viewer */
+.viewer3d{background:#1b1d24;color:#fff}
+.v-bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.8rem;padding:.8rem 1rem;border-bottom:1px solid #ffffff1a}
+.v-tabs,.v-tools{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.viewer3d button{font:inherit;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600;background:none;color:#c9cde0;border:1px solid #ffffff33;padding:.45em .9em;cursor:pointer}
+.viewer3d button:hover{color:#fff;border-color:#fff}
+.viewer3d button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.v-tools label{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:#c9cde0;display:flex;align-items:center;gap:.5rem}
+.v-explode{accent-color:var(--accent);width:140px}
+.v-stage{position:relative;height:min(68vh,620px);touch-action:none}
+.v-stage canvas{display:block;width:100%;height:100%;cursor:grab}
+.v-status{position:absolute;inset:0;display:grid;place-items:center;color:#9aa0b4;font-size:.85rem;pointer-events:none}
+.v-hint{padding:.5rem 1rem;font-size:.7rem;color:#9aa0b4;letter-spacing:.06em}
+@media (max-width:700px){.v-stage{height:60vh}.v-explode{width:100px}}

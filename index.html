@@ -4,10 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Adenaya Emmanuel — Architecture Portfolio</title>
-<meta name="description" content="Architecture and design portfolio of Adenaya Emmanuel: hybrid electric ferry, auditorium and residential projects.">
+<meta name="description" content="Architecture and design portfolio of Adenaya Emmanuel: hybrid electric ferry, auditorium and exhibition pavilion projects.">
 <meta property="og:title" content="Adenaya Emmanuel — Architecture Portfolio">
 <meta property="og:image" content="assets/img/ferry-hero.jpg">
 <link rel="stylesheet" href="assets/css/style.css">
+<script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js","three/addons/":"./assets/vendor/addons/"}}</script>
 </head>
 <body>
 
@@ -34,7 +35,8 @@
   <ol class="toc">
     <li><a href="#ferry"><b>01</b><span>Hybrid Ferry</span><em>Electric passenger ferry for Lagos waterways</em></a></li>
     <li><a href="#auditorium"><b>02</b><span>Auditorium</span><em>Performing-arts auditorium</em></a></li>
-    <li><a href="#sketches"><b>03</b><span>Other expertise</span><em>Sketches &amp; ideation</em></a></li>
+    <li><a href="#pavilion"><b>03</b><span>Exhibition Pavilion</span><em>DLDR 2026 · interactive 3D model</em></a></li>
+    <li><a href="#sketches"><b>04</b><span>Other expertise</span><em>Sketches &amp; ideation</em></a></li>
   </ol>
 </section>
 
@@ -99,10 +101,43 @@
   </div>
 </article>
 
-<!-- 03 SKETCHES -->
-<section class="project" id="sketches">
+<!-- 03 PAVILION -->
+<article class="project" id="pavilion">
   <div class="p-head">
     <span class="p-num">03</span>
+    <div>
+      <h2>Exhibition Pavilion</h2>
+      <p class="meta">DLDR 2026 · Two design options · 3D model</p>
+    </div>
+  </div>
+  <div class="p-cols">
+    <p>Two proposals for a light exhibition pavilion. Design 1 is a sculptural canopy: a single curved spine rises from a concrete pier and carries a run of bent timber ribs that open out on both sides like a wing.</p>
+    <p>Design 2 is a walk-through pavilion. A row of curved steel frames supports a blue canopy roof that folds down at the ends, over a timber deck. Drag the model to turn it, scroll to zoom, and use the slider to pull it apart into its parts.</p>
+  </div>
+  <div class="viewer3d">
+    <div class="v-bar">
+      <div class="v-tabs"><button data-model="assets/models/pavilion-1.glb" class="on">Design 1 · Wing canopy</button><button data-model="assets/models/pavilion-2.glb">Design 2 · Frame pavilion</button></div>
+      <div class="v-tools">
+        <label>Explode <input class="v-explode" type="range" min="0" max="100" value="0"></label>
+        <button class="v-toggle">Exploded view</button>
+        <button class="v-reset">Reset</button>
+      </div>
+    </div>
+    <div class="v-stage"><p class="v-status">3D model loads here</p></div>
+    <p class="v-hint">Drag to rotate · Scroll or pinch to zoom · Right-drag to pan</p>
+  </div>
+  <div class="gallery g-feature" style="margin-top:14px">
+    <figure><img loading="lazy" src="assets/img/pav1-3d.jpg" alt="Pavilion design 1, wing canopy"><figcaption>Design 1 · Wing canopy</figcaption></figure>
+    <figure><img loading="lazy" src="assets/img/pav1-3d-front.jpg" alt="Pavilion design 1 front view"><figcaption>Design 1 · Front</figcaption></figure>
+    <figure><img loading="lazy" src="assets/img/pav2-3d.jpg" alt="Pavilion design 2, frame pavilion"><figcaption>Design 2 · Frame pavilion</figcaption></figure>
+    <figure><img loading="lazy" src="assets/img/pav2-3d-exploded.jpg" alt="Pavilion design 2 exploded view"><figcaption>Design 2 · Exploded view</figcaption></figure>
+  </div>
+</article>
+
+<!-- 04 SKETCHES -->
+<section class="project" id="sketches">
+  <div class="p-head">
+    <span class="p-num">04</span>
     <div><h2>Other expertise</h2><p class="meta">Sketches &amp; concept ideation</p></div>
   </div>
   <div class="gallery g-four">
@@ -144,5 +179,6 @@
 
 <div class="lightbox" hidden><button aria-label="Close">×</button><img alt=""><p></p></div>
 <script src="assets/js/main.js"></script>
+<script type="module" src="assets/js/pavilion.js"></script>
 </body>
 </html>
